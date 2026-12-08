@@ -8,8 +8,24 @@ const h = React.createElement, { useState, useEffect, useRef } = React, IMG = {
     "tentang": "/awicho/images/tentang.jpg",
     "logo": "/awicho/images/logo.png",
     "fototentang": "/awicho/images/foto-tentang.jpg"
-}, NO = '628953666649097';
+}, NO = '62895366649097';
 const wa = t => 'https://wa.me/' + NO + '?text=' + encodeURIComponent(t);
+const orderMsg = p => [
+    'Halo Admin Awicho, saya ingin memesan:',
+    '',
+    'Produk : ' + p[0],
+    'Harga  : ' + p[2] + p[3],
+    'Jumlah : ... (isi jumlah pesanan)',
+    '',
+    'Data pemesan:',
+    'Nama : ',
+    'No. HP : ',
+    'Alamat lengkap : ',
+    'Kurir / pengiriman : ',
+    'Catatan : ',
+    '',
+    'Mohon info total biaya dan cara pembayarannya. Terima kasih 🙏'
+].join('\n');
 const IG_NAME = 'awicho.id';
 const IG_URL = 'https://instagram.com/' + IG_NAME;
 const ALAMAT = 'Winong, Margomulyo, Kec. Ngawi, Kabupaten Ngawi, Jawa Timur 63217';
@@ -35,7 +51,7 @@ function Card({ p }) {
     useEffect(() => { const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { r.current.classList.add('in'); o.disconnect() } }, { threshold: .15 }); o.observe(r.current); return () => o.disconnect() }, []);
     return h('article', { ref: r, className: 'glass card' }, h('img', { src: IMG[p[4]], alt: p[0], loading: 'lazy' }), h('span', { className: 'bd' }, p[1]), h('h3', null, p[0]),
         h('p', { className: 'pr' }, p[2], h('small', null, ' ' + p[3])),
-        h('a', { className: 'btn wa', href: wa('Halo kak, saya mau pesan ' + p[0] + ' dari Awicho'), target: '_blank', rel: 'noopener' }, 'Pesan via WA'))
+        h('a', { className: 'btn wa', href: wa(orderMsg(p)), target: '_blank', rel: 'noopener' }, 'Pesan via WA'))
 }
 function App() {
     const [y, setY] = useState(0);
